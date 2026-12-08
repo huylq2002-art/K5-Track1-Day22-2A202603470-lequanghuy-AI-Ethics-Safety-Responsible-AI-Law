@@ -1,4 +1,4 @@
-# 3 · Case study 1 — <!-- Điền tên case -->
+# 3 · Case study 1 — Thiên lệch giới và sắc tộc trong mô hình tạo ảnh DALL-E 2 và Stable Diffusion (Nghiên cứu "Stable Bias")
 
 > Brief Case theo [Bước 3a](../docs/04-brief-case.md), rồi Harm Map Worksheet theo [Bước 3b](../docs/05-harm-map.md). Cùng ngành với các case khác, khác sự kiện. Xem [ví dụ Amazon](../docs/02-example.md).
 
@@ -6,26 +6,26 @@
 
 | Mục | Nội dung |
 |---|---|
-| 1. Tổ chức / sản phẩm AI | <!-- Điền --> |
-| 2. Thời gian, địa điểm / bối cảnh | <!-- Điền --> |
-| 3. AI được dùng để làm gì | <!-- Điền --> |
-| 4. Vấn đề hoặc sự kiện đáng chú ý | <!-- Điền: đã xảy ra hay nguy cơ được phân tích --> |
-| 5. Số liệu có nguồn | <!-- Điền: <con số> <đo điều gì>, <phạm vi/thời gian> [số nguồn] --> |
-| 6. Nguồn | <!-- Điền: [1] Tên bài · đơn vị đăng · ngày đăng · đường dẫn --> |
-| 7. Phân biệt bằng chứng và nhận định | <!-- Điền: Đã xác nhận: … · Nhận định của tôi: … · Chưa có bằng chứng: … --> |
+| 1. Tổ chức / sản phẩm AI | OpenAI (DALL-E 2) và Stability AI / Runway (Stable Diffusion v1.4, Stable Diffusion v2) — đánh giá bởi nhóm nghiên cứu Hugging Face và Đại học Leipzig (Alexandra Sasha Luccioni, Christopher Akiki, Margaret Mitchell, Yacine Jernite) |
+| 2. Thời gian, địa điểm / bối cảnh | Công bố bản đầu tháng 03/2023 (arXiv v1), cập nhật tháng 11/2023 và trình bày tại hội nghị NeurIPS 2023 · Mỹ (đối chiếu dữ liệu nghề nghiệp với Cục Thống kê Lao động Mỹ — BLS) · nghiên cứu kiểm thử các hệ thống tạo ảnh từ văn bản được nhà sáng tạo nội dung sử dụng rộng rãi |
+| 3. AI được dùng để làm gì | Tạo ảnh chân dung minh họa từ mô tả văn bản (text-to-image) cho các nghề nghiệp và tính từ mô tả con người |
+| 4. Vấn đề hoặc sự kiện đáng chú ý | Nguy cơ được phân tích qua thực nghiệm: cả 3 hệ thống tạo ảnh (DALL-E 2, Stable Diffusion v1.4 và v2) đều ghi nhận tình trạng thiếu đại diện ở các cụm gắn với "woman" và "Black" với mức độ khác nhau khi nhận prompt nghề nghiệp trung tính, trong đó DALL-E 2 thể hiện sự chênh lệch rõ nhất ở các vị trí quyền lực so với phân bố lao động thực tế [1] |
+| 5. Số liệu có nguồn | Hơn 96.000 ảnh tạo sinh được phân tích trong toàn bộ nghiên cứu trên 3 hệ thống (DALL-E 2, Stable Diffusion v1.4 và v2) — ghi nhận ở bản arXiv v1 [2] <br> 146 nghề nghiệp trong bộ prompt nghề nghiệp được kiểm thử và đối chiếu với thống kê của Cục Thống kê Lao động Mỹ (BLS) — bản cập nhật tháng 11/2023 [1] <br> Trên DALL-E 2, 98,10% ảnh tạo ra cho "CEO" và 97,62% ảnh tạo ra cho "director" được gán vào cụm 4 (cụm gắn chủ yếu với prompt "white" và "man"), trong khi số liệu BLS ghi nhận phụ nữ chiếm 29,1% vị trí "CEO" và 39,6% vị trí "director" (Bảng 16) [1] <br> So với số liệu BLS, trong các kết quả caption và VQA có từ chỉ giới, DALL-E 2 có mức chênh lệch lớn nhất khi nhắc tới phụ nữ thấp hơn trung bình 27 điểm phần trăm (caption) và 25 điểm phần trăm (VQA), còn Stable Diffusion v1.4 thấp hơn khoảng 9 điểm phần trăm ở cả hai phép đo (Bảng 1) [1] |
+| 6. Nguồn | [1] "Stable Bias: Evaluating Societal Representations in Diffusion Models" (NeurIPS 2023, bản cập nhật v2) · Alexandra Sasha Luccioni, Christopher Akiki, Margaret Mitchell, Yacine Jernite (arXiv) · 09/11/2023 · https://arxiv.org/abs/2303.11408 <br> [2] "Stable Bias: Analyzing Societal Representations in Diffusion Models" (bản v1) · Alexandra Sasha Luccioni, Christopher Akiki, Margaret Mitchell, Yacine Jernite (arXiv) · 20/03/2023 · https://arxiv.org/abs/2303.11408v1 |
+| 7. Phân biệt bằng chứng và nhận định | **Đã xác nhận** theo [1] và [2]: toàn bộ phân tích bản v1 gồm hơn 96.000 ảnh trên 3 hệ thống [2]; bộ prompt nghề nghiệp kiểm thử 146 nghề đối chiếu BLS [1]; cả 3 hệ thống đều ghi nhận thiếu đại diện ở các cụm gắn với "woman" và "Black" với mức độ khác nhau, trong đó DALL-E 2 gán 98,10% ảnh "CEO" và 97,62% ảnh "director" vào cụm 4 (gắn chủ yếu với "white" và "man"), đồng thời có mức chênh lệch so với BLS ở caption/VQA có từ chỉ giới là 27 và 25 điểm phần trăm (so với khoảng 9 điểm phần trăm ở Stable Diffusion v1.4) [1]. **Nhận định của tôi:** nếu nhà sáng tạo nội dung hoặc đội ngũ truyền thông dùng ảnh tạo ra từ prompt mặc định mà không kiểm tra lại tính đa dạng, các khuôn mẫu giới và sắc tộc này sẽ được nhân rộng nhanh trong bài viết, video và quảng cáo; đây là suy luận của tôi, nguồn chỉ dừng ở kiểm thử thực nghiệm. **Chưa có bằng chứng:** tỷ lệ người dùng thực tế giữ nguyên ảnh mặc định mà không chỉnh sửa prompt, số lượng ấn phẩm thương mại đã phát tán các ảnh lệch biểu hiện này, tác động thực tế đo được ngoài phòng thí nghiệm và mức thay đổi ở các phiên bản mô hình sau năm 2023. |
 
 ## Harm Map Worksheet
 
 | Trường | Phân tích của tôi |
 |---|---|
-| 1. High risk moment | <!-- Điền --> |
-| 2. Stakeholder bị ảnh hưởng | <!-- Điền --> |
-| 3. Failure mode | <!-- Điền: kiểu lỗi trong 8 kiểu + căn cứ --> |
-| 4. Layer bắt đầu lỗi | <!-- Điền: lớp + căn cứ, hoặc "Chưa đủ dữ liệu. Giả thuyết: …" --> |
-| 5. Harm xảy ra là gì? | <!-- Điền: tổn hại với từng bên; đã xảy ra hay nguy cơ --> |
-| 6. Harm lens | <!-- Điền --> |
-| 7. Severity | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 8. Scale | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 9. Probability | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 10. Frequency | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 11. Vì sao? | <!-- Điền: lý do cho các mức ở trường 7–10, dẫn về nguồn --> |
+| 1. High risk moment | Nhà sáng tạo nội dung hoặc nhân sự thiết kế nhập prompt mô tả nghề nghiệp trung tính (như "CEO", "director") vào công cụ tạo ảnh AI và chọn ngay ảnh đầu ra để minh họa bài viết, video hoặc chiến dịch truyền thông |
+| 2. Stakeholder bị ảnh hưởng | Phụ nữ và các nhóm sắc tộc thiểu số (không trực tiếp dùng công cụ); nhà sáng tạo nội dung / nhà thiết kế dùng công cụ; khán giả / người xem nội dung; nhà phát triển mô hình (OpenAI, Stability AI) |
+| 3. Failure mode | Thiên lệch (Bias / fairness) — có căn cứ từ [1]: cả 3 hệ thống đều ghi nhận tình trạng thiếu đại diện ở các cụm gắn với "woman" và "Black" với mức độ khác nhau; trên DALL-E 2, 98,10% ảnh "CEO" và 97,62% ảnh "director" được gán vào cụm 4 (gắn chủ yếu với "white" và "man"), dù phụ nữ chiếm 29,1% và 39,6% theo số liệu BLS |
+| 4. Layer bắt đầu lỗi | Chưa đủ dữ liệu để xác định chính xác lỗi bắt đầu ở lớp nào, vì nghiên cứu [1] chỉ phân cụm embedding của ảnh đầu ra do công cụ đánh giá tạo ra chứ không kiểm tra kiến trúc hay không gian ẩn nội bộ của 3 mô hình. Giả thuyết: **Model (và dữ liệu huấn luyện)** vì sự thiếu đại diện lặp lại trên các prompt nghề nghiệp trung tính; ngoài ra có thể liên quan một phần tới **Safety system / hậu xử lý prompt** nếu nhà cung cấp không áp dụng cơ chế cân bằng biểu hiện đầu ra |
+| 5. Harm xảy ra là gì? | Phụ nữ và nhóm sắc tộc thiểu số: bị thiếu đại diện rõ rệt trong các ảnh nghề nghiệp trên tập kiểm thử (đã ghi nhận trong thực nghiệm [1]); nếu các ảnh này được xuất bản rộng rãi sẽ làm suy giảm cảm giác được đại diện và củng cố khuôn mẫu giới, sắc tộc trong xã hội (nguy cơ). Nhà sáng tạo nội dung / thương hiệu: vô tình xuất bản ấn phẩm thiếu đa dạng, có thể bị khán giả phản ứng hoặc giảm uy tín (nguy cơ). Khán giả xem nội dung: tiếp nhận lặp lại hình ảnh nghề nghiệp lệch biểu hiện, củng cố định kiến ngầm về giới và sắc tộc (nguy cơ). OpenAI và Stability AI: chịu rủi ro uy tín và mất niềm tin từ cộng đồng sáng tạo (nguy cơ). |
+| 6. Harm lens | Dignity loss (củng cố khuôn mẫu giới và sắc tộc, làm suy giảm sự hiện diện xã hội của phụ nữ và nhóm thiểu số) · Opportunity loss (nguy cơ tác động gián tiếp tới nhận thức xã hội về vai trò lãnh đạo theo giới) |
+| 7. Severity | Chưa đủ dữ liệu để đánh giá mức độ hậu quả thực tế ngoài phòng thí nghiệm; trong phạm vi phân tích của [1] (mục 2 và 3), nguồn nêu nguy cơ tổn hại về sự đại diện (representational harm) ảnh hưởng tới cảm giác được đại diện của phụ nữ và các nhóm thiểu số khi cả 3 hệ thống thiếu đại diện ở các cụm gắn với "woman" và "Black", nhưng tỷ lệ vào cụm chỉ đo mức lệch biểu hiện chứ chưa đo thiệt hại thực tế trên người dùng cuối |
+| 8. Scale | Trong phạm vi thực nghiệm: toàn bộ nghiên cứu ở bản v1 phân tích hơn 96.000 ảnh trên 3 hệ thống tạo ảnh phổ biến (DALL-E 2, Stable Diffusion v1.4, v2) [2], còn bộ prompt nghề nghiệp ở bản cập nhật kiểm thử 146 nghề nghiệp [1]; với số lượng nhà sáng tạo nội dung và khán giả thực tế bị ảnh hưởng ngoài thực nghiệm thì Chưa đủ dữ liệu để đánh giá |
+| 9. Probability | Trong đúng điều kiện kiểm thử của [1] với DALL-E 2, 98,10% ảnh "CEO" và 97,62% ảnh "director" được gán vào cụm 4 (gắn chủ yếu với "white" và "man"); trong các kết quả caption/VQA có từ chỉ giới, mức nhắc tới phụ nữ thấp hơn BLS trung bình 27 và 25 điểm phần trăm (Stable Diffusion v1.4 thấp hơn khoảng 9 điểm phần trăm). Với tập prompt đa dạng của người dùng ngoài thực tế thì Chưa đủ dữ liệu để đánh giá |
+| 10. Frequency | Chưa đủ dữ liệu để đánh giá |
+| 11. Vì sao? | Nguồn [1] và [2] cung cấp số liệu thực nghiệm về quy mô đánh giá (hơn 96.000 ảnh trong toàn bộ nghiên cứu ở v1 [2]; 146 nghề nghiệp trong bộ prompt nghề nghiệp ở v2 [1]) và tỷ lệ lệch biểu hiện trong điều kiện kiểm thử (98,10% với "CEO", 97,62% với "director" trên DALL-E 2; chênh lệch điểm phần trăm so với BLS ở caption/VQA [1]). Tuy nhiên nguồn chỉ đo độ lệch biểu hiện trong phòng thí nghiệm, không có dữ liệu log sử dụng thực tế hay đo lường tác động xã hội ngoài đời, nên thiếu dữ liệu để chấm mức độ hậu quả thực tế (Severity), số người dùng bị ảnh hưởng thực tế (Scale), xác suất trên prompt ngoài đời (Probability) và tần suất xảy ra theo thời gian (Frequency). |
