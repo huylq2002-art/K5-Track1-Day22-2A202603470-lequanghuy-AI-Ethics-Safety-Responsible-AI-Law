@@ -1,4 +1,4 @@
-# 4 · Case study 2 — <!-- Điền tên case -->
+# 4 · Case study 2 — Phát hiện liên kết nội dung lạm dụng tình dục trẻ em (CSAM) trong chỉ mục công khai LAION-5B
 
 > Brief Case theo [Bước 3a](../docs/04-brief-case.md), rồi Harm Map Worksheet theo [Bước 3b](../docs/05-harm-map.md). Cùng ngành với các case khác, khác sự kiện. Xem [ví dụ Amazon](../docs/02-example.md).
 
@@ -6,26 +6,26 @@
 
 | Mục | Nội dung |
 |---|---|
-| 1. Tổ chức / sản phẩm AI | <!-- Điền --> |
-| 2. Thời gian, địa điểm / bối cảnh | <!-- Điền --> |
-| 3. AI được dùng để làm gì | <!-- Điền --> |
-| 4. Vấn đề hoặc sự kiện đáng chú ý | <!-- Điền: đã xảy ra hay nguy cơ được phân tích --> |
-| 5. Số liệu có nguồn | <!-- Điền: <con số> <đo điều gì>, <phạm vi/thời gian> [số nguồn] --> |
-| 6. Nguồn | <!-- Điền: [1] Tên bài · đơn vị đăng · ngày đăng · đường dẫn --> |
-| 7. Phân biệt bằng chứng và nhận định | <!-- Điền: Đã xác nhận: … · Nhận định của tôi: … · Chưa có bằng chứng: … --> |
+| 1. Tổ chức / sản phẩm AI | LAION (chỉ mục dữ liệu mở LAION-5B) — được cộng đồng sử dụng làm nguồn dữ liệu gốc để tạo các tập con huấn luyện mô hình tạo ảnh như Stable Diffusion 1.5 [4]; kiểm toán bởi Stanford Internet Observatory (David Thiel) [1] |
+| 2. Thời gian, địa điểm / bối cảnh | LAION-5B công bố tháng 10/2022 [2]; LAION ra thông báo tạm gỡ ngày 19/12/2023 [3] và Stanford Internet Observatory công bố báo cáo ngày 20/12/2023 [1] · Mỹ và phạm vi toàn cầu (chỉ mục mở phát hành công khai trên internet) · dùng rộng rãi trong hệ sinh thái huấn luyện công cụ tạo ảnh AI cho nhà sáng tạo nội dung |
+| 3. AI được dùng để làm gì | Bản công khai LAION-5B là chỉ mục chứa các cặp đường dẫn URL ảnh và văn bản mô tả (alt-text) cào từ internet mở để phục vụ nghiên cứu và huấn luyện các mô hình tạo ảnh từ văn bản [2]; riêng Stable Diffusion 1.5 được huấn luyện và tinh chỉnh trên các tập con của LAION như `laion2B-en` và `laion-aesthetics v2 5+` [4] |
+| 4. Vấn đề hoặc sự kiện đáng chú ý | Sự cố đã xảy ra: cuộc kiểm toán của Stanford Internet Observatory phát hiện hàng nghìn mục trong chỉ mục công khai LAION-5B chứa liên kết nghi ngờ là tài liệu lạm dụng tình dục trẻ em (CSAM) [1]; ngay trước khi báo cáo công bố, LAION ra thông báo ngày 19/12/2023 tạm gỡ công khai các bộ dữ liệu LAION-5B để rà soát và lọc bỏ liên kết vi phạm [3] |
+| 5. Số liệu có nguồn | 5,85 tỷ cặp URL ảnh–chú thích trong chỉ mục LAION-5B (gồm 2,32 tỷ cặp tiếng Anh) [2] <br> 3.226 mục nghi ngờ CSAM được Stanford Internet Observatory phát hiện trong chỉ mục LAION-5B [1] <br> 1.008 mục trong số đó được các tổ chức bên thứ ba (như Canadian Centre for Child Protection) phân loại là CSAM hoặc có khả năng là CSAM [1] |
+| 6. Nguồn | [1] "Identifying and Eliminating CSAM in Generative ML Training Data and Models" · David Thiel, Stanford Internet Observatory (Stanford Digital Repository) · 20/12/2023 · https://purl.stanford.edu/kh752sm9123 <br> [2] "LAION-5B: An open large-scale dataset for training next generation image-text models" · Christoph Schuhmann và cộng sự (arXiv) · 16/10/2022 · https://arxiv.org/abs/2210.08402 <br> [3] "Safety Review for LAION 5B" · LAION · 19/12/2023 · https://laion.ai/notes/laion-maintenance/ <br> [4] "stable-diffusion-v1-5 Model Card" · RunwayML / Hugging Face · truy cập 08/12/2026 · https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5 |
+| 7. Phân biệt bằng chứng và nhận định | **Đã xác nhận** theo [1], [2], [3], [4]: bản công khai LAION-5B là chỉ mục gồm 5,85 tỷ cặp URL ảnh–chú thích [2]; kiểm toán của Stanford Internet Observatory ghi nhận 3.226 mục nghi ngờ CSAM, trong đó 1.008 mục được bên thứ ba phân loại là CSAM hoặc có khả năng là CSAM [1]; LAION thông báo tạm gỡ bộ dữ liệu ngày 19/12/2023 để rà soát an toàn [3]; Stable Diffusion 1.5 sử dụng các tập con lọc từ LAION (như `laion2B-en` và `laion-aesthetics v2 5+`) [4]. **Nhận định của tôi:** vì chỉ mục LAION-5B đã được phát hành mở và có thể đã được nhiều tổ chức sao lưu từ trước ngày 19/12/2023, việc tạm gỡ trên trang chính thức khó thu hồi hết các bản sao đang lưu hành, nên rủi ro liên kết vi phạm tiếp tục bị truy cập hoặc đưa vào huấn luyện vẫn kéo dài; đây là suy luận của tôi dựa trên cơ chế phân phối mở. **Chưa có bằng chứng:** mục vi phạm cụ thể nào trong 3.226 mục nghi ngờ hoặc 1.008 mục phân loại là CSAM / có khả năng là CSAM đã thực sự nằm trong tập con huấn luyện của Stable Diffusion 1.5 (vì kiểm toán thực hiện trên toàn bộ chỉ mục LAION-5B [1], trong khi mô hình chỉ dùng tập con [4]); tổng số nạn nhân riêng lẻ; và số lượt tải hoặc mức độ thiệt hại uy tín đo được của LAION. |
 
 ## Harm Map Worksheet
 
 | Trường | Phân tích của tôi |
 |---|---|
-| 1. High risk moment | <!-- Điền --> |
-| 2. Stakeholder bị ảnh hưởng | <!-- Điền --> |
-| 3. Failure mode | <!-- Điền: kiểu lỗi trong 8 kiểu + căn cứ --> |
-| 4. Layer bắt đầu lỗi | <!-- Điền: lớp + căn cứ, hoặc "Chưa đủ dữ liệu. Giả thuyết: …" --> |
-| 5. Harm xảy ra là gì? | <!-- Điền: tổn hại với từng bên; đã xảy ra hay nguy cơ --> |
-| 6. Harm lens | <!-- Điền --> |
-| 7. Severity | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 8. Scale | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 9. Probability | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 10. Frequency | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 11. Vì sao? | <!-- Điền: lý do cho các mức ở trường 7–10, dẫn về nguồn --> |
+| 1. High risk moment | Thời điểm chỉ mục dữ liệu mở LAION-5B (chứa các đường dẫn URL và văn bản mô tả trỏ tới nội dung nghi ngờ hoặc được phân loại là CSAM) được phát hành công khai trên internet cho cộng đồng và các nhóm phát triển AI tải về [1], [2] |
+| 2. Stakeholder bị ảnh hưởng | Trẻ em là nạn nhân trong các hình ảnh bị lập chỉ mục (không dùng sản phẩm); gia đình nạn nhân; nhà sáng tạo nội dung và lập trình viên sử dụng tài nguyên mở từ LAION; tổ chức bảo vệ trẻ em và cơ quan thực thi pháp luật; tổ chức LAION và các nhà phát triển mô hình tạo ảnh |
+| 3. Failure mode | Rò dữ liệu (Privacy leak) — có căn cứ trực tiếp từ [1]: các đường dẫn URL và văn bản mô tả dẫn tới hình ảnh xâm hại trẻ em của nạn nhân thật bị thu thập và công bố trong chỉ mục công khai LAION-5B (3.226 mục nghi ngờ, trong đó 1.008 mục được bên thứ ba phân loại là CSAM hoặc có khả năng là CSAM) |
+| 4. Layer bắt đầu lỗi | Bằng chứng trực tiếp từ [1] nằm ở **khâu thu thập và lọc dữ liệu (Data pipeline / quy trình lập chỉ mục)** khi các liên kết vi phạm không được phát hiện và loại bỏ trước khi phát hành LAION-5B. Đối với lớp **Model** (liệu các mô hình huấn luyện từ tập con của LAION như Stable Diffusion 1.5 có học hoặc lưu lại đặc trưng từ các mục vi phạm hay không) và lớp **Safety system** ở cấp ứng dụng: Chưa đủ dữ liệu, chỉ là **giả thuyết**, vì kiểm toán [1] tiến hành trên toàn bộ chỉ mục LAION-5B và chưa xác định mục cụ thể nào lọt vào tập con huấn luyện của từng phiên bản mô hình [4] |
+| 5. Harm xảy ra là gì? | Trẻ em là nạn nhân: liên kết dẫn tới hình ảnh xâm hại bị lập chỉ mục và công bố công khai trong LAION-5B (đã xảy ra theo [1]), làm kéo dài tổn thương tâm lý, xâm phạm nghiêm trọng phẩm giá và tạo nguy cơ tiếp tục bị truy cập, phát tán hoặc khai thác huấn luyện AI (nguy cơ). Gia đình nạn nhân: chịu áp lực tinh thần kéo dài và đối mặt nguy cơ hình ảnh của con em tiếp tục bị lưu truyền qua các bản sao chỉ mục công khai (nguy cơ). Nhà sáng tạo nội dung và lập trình viên hợp pháp: bị gián đoạn nguồn dữ liệu mở khi LAION tạm gỡ LAION-5B ngày 19/12/2023 (đã xảy ra theo [3]) và đối mặt rủi ro pháp lý, đạo đức nếu dùng tài nguyên phát sinh từ chỉ mục có lẫn liên kết bất hợp pháp (nguy cơ). Tổ chức bảo vệ trẻ em và cơ quan thực thi pháp luật: phát sinh nguồn lực kiểm định, xử lý các liên kết vi phạm (đã xảy ra trong quá trình xác minh của bên thứ ba theo [1]; áp lực xử lý kéo dài từ các bản sao là nguy cơ). Tổ chức LAION và các nhà phát triển mô hình: phải tạm gỡ dữ liệu để rà soát an toàn (đã xảy ra theo [3]); mất uy tín nghiêm trọng và rủi ro pháp lý là **nguy cơ** vì các nguồn đã dẫn chưa có số liệu đo hay phán quyết chính thức. |
+| 6. Harm lens | Privacy loss (lập chỉ mục và phát hành công khai liên kết tới hình ảnh xâm hại của nạn nhân thật) · Dignity loss (xâm phạm nghiêm trọng nhân phẩm trẻ em) · Injury (nguy cơ tổn hại tâm lý kéo dài với nạn nhân và gia đình) |
+| 7. Severity | Nghiêm trọng: theo [1], việc chỉ mục công khai LAION-5B chứa 1.008 mục được bên thứ ba phân loại là CSAM hoặc có khả năng là CSAM (trong 3.226 mục nghi ngờ) đồng nghĩa liên kết dẫn tới nội dung xâm hại tình dục trẻ em — loại nội dung bất hợp pháp ở mức cao nhất — đã bị lập chỉ mục và phát hành công khai |
+| 8. Scale | Trong chỉ mục LAION-5B quy mô 5,85 tỷ cặp URL ảnh–chú thích [2], kiểm toán [1] ghi nhận 3.226 mục nghi ngờ CSAM, trong đó 1.008 mục được bên thứ ba phân loại là CSAM hoặc có khả năng là CSAM. Còn tổng số nạn nhân riêng lẻ và số tổ chức/cá nhân đã tải về các liên kết vi phạm thì Chưa đủ dữ liệu để đánh giá |
+| 9. Probability | Chưa đủ dữ liệu để đánh giá |
+| 10. Frequency | Chưa đủ dữ liệu để đánh giá |
+| 11. Vì sao? | Nguồn [1] và [2] đủ căn cứ cho Severity (mức độ nghiêm trọng khi liên kết tới nội dung xâm hại trẻ em bị lập chỉ mục công khai) và phạm vi số mục lỗi ở Scale (3.226 mục nghi ngờ; 1.008 mục được phân loại là CSAM hoặc có khả năng là CSAM trong 5,85 tỷ cặp URL ảnh–chú thích). Tuy nhiên các nguồn [1]–[4] không công bố số nạn nhân duy nhất, không biết bao nhiêu mục trong số đó nằm trong từng tập con huấn luyện mô hình cụ thể (như tập con của Stable Diffusion 1.5 [4]), không có số liệu xác suất gặp liên kết vi phạm khi tải tập con (Probability) và không thống kê tần suất sự cố tương tự tái diễn theo thời gian (Frequency). |
